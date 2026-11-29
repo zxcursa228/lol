@@ -1,0 +1,30 @@
+{{define "content"}}
+<div class="head">
+  <h1>Мои траты</h1>
+  <a class="btn" href="/expenses/new">+ Добавить</a>
+</div>
+
+{{if .Data.Expenses}}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Дата</th><th>Описание</th><th class="num">Сумма</th></tr>
+  </thead>
+  <tbody>
+    {{range .Data.Expenses}}
+    <tr>
+      <td>{{.Date}}</td>
+      <td>{{.Description}}</td>
+      <td class="num">{{money .Amount}}</td>
+    </tr>
+    {{end}}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">Итого</td><td class="num">{{money .Data.Total}}</td></tr>
+  </tfoot>
+</table>
+</div>
+{{else}}
+<p class="empty">Трат пока нет. Добавьте первую.</p>
+{{end}}
+{{end}}
