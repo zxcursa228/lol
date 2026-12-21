@@ -1,0 +1,39 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — Трекер расходов</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="wrap">
+  <header>
+    <a class="site-title" href="/">Трекер расходов</a>
+    <nav>
+      {{if .User}}
+        <a href="/expenses" {{if eq .Path "/expenses"}}class="active" aria-current="page"{{end}}>Траты</a>
+        <a href="/expenses/new" {{if eq .Path "/expenses/new"}}class="active" aria-current="page"{{end}}>Добавить</a>
+        <a href="/stats" {{if eq .Path "/stats"}}class="active" aria-current="page"{{end}}>Статистика</a>
+        <a href="/expenses/export.csv">Экспорт CSV</a>
+        <a href="/about" {{if eq .Path "/about"}}class="active" aria-current="page"{{end}}>О проекте</a>
+        <span class="user">{{.User.Email}}</span>
+        <form method="POST" action="/logout" class="inline">
+          <button class="link">Выйти</button>
+        </form>
+      {{else}}
+        <a href="/">Главная</a>
+        <a href="/about" {{if eq .Path "/about"}}class="active" aria-current="page"{{end}}>О проекте</a>
+        <a href="/login" {{if eq .Path "/login"}}class="active" aria-current="page"{{end}}>Войти</a>
+        <a href="/register" {{if eq .Path "/register"}}class="active" aria-current="page"{{end}}>Регистрация</a>
+      {{end}}
+    </nav>
+  </header>
+  <main>
+    {{template "content" .}}
+  </main>
+  <footer class="foot">Учебный проект на Go</footer>
+  </div>
+</body>
+</html>
+{{end}}
